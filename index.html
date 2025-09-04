@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unknown</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&family=Press+Start+2P&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--color-primary)',
+                        secondary: 'var(--color-secondary)',
+                        background: 'var(--color-background)',
+                        text: 'var(--color-text)',
+                        accent: 'var(--color-accent)',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                        pixel: ['"Press Start 2P"', 'cursive'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                           '0%': { transform: 'translateY(100%)', opacity: '0' },
+                           '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        popup: {
+                           '0%': { transform: 'scale(0.7)', opacity: '0' },
+                           '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        ring: {
+                           '0%': { transform: 'scale(1)', opacity: '1' },
+                           '50%': { transform: 'scale(1.1)', opacity: '0.7' },
+                           '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    },
+                    animation: {
+                        fadeIn: 'fadeIn 1s ease-in-out',
+                        slideUp: 'slideUp 0.5s ease-out forwards',
+                        popup: 'popup 0.3s ease-out forwards',
+                        ring: 'ring 1.5s infinite ease-in-out',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --color-primary: #3b82f6; /* blue-500 */
+            --color-secondary: #8b5cf6; /* violet-500 */
+            --color-background: #111827; /* gray-900 */
+            --color-text: #f3f4f6; /* gray-100 */
+            --color-accent: #1f2937; /* gray-800 */
+            --font-family: 'Inter', sans-serif;
+        }
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-background);
+            color: var(--color-text);
+        }
+        .theme-blue-violet {
+            --color-primary: #3b82f6;
+            --color-secondary: #6d28d9;
+            --color-background: #00000d;
+            --color-text: #e5e7eb;
+            --color-accent: #1e1b4b;
+        }
+        .theme-red-blue {
+            --color-primary: #ef4444;
+            --color-secondary: #3b82f6;
+            --color-background: #1e293b;
+            --color-text: #f1f5f9;
+            --color-accent: #334155;
+        }
+        .theme-orange-green {
+            --color-primary: #f97316;
+            --color-secondary: #22c55e;
+            --color-background: #0c0a09;
+            --color-text: #f0fdf4;
+            --color-accent: #292524;
+        }
+        .theme-cyan-white {
+            --color-primary: #06b6d4;
+            --color-secondary: #d1d5db;
+            --color-background: #f9fafb;
+            --color-text: #111827;
+            --color-accent: #e5e7eb;
+        }
+        .font-inter { --font-family: 'Inter', sans-serif; }
+        .font-mono { --font-family: 'Roboto Mono', monospace; }
+        .font-pixel { --font-family: '"Press Start 2P"', cursive; }
+        .font-poppins { --font-family: 'Poppins', sans-serif; }
+        .scroll-smooth { scroll-behavior: smooth; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="theme-blue-violet font-sans overflow-hidden">
+
+    <!-- Welcome Section -->
+    <main id="welcome-section" class="h-screen w-full flex flex-col justify-center items-center text-center p-4 transition-opacity duration-1000">
+        <div class="absolute inset-0 bg-gradient-to-br from-background via-indigo-900/40 to-secondary/20 -z-10"></div>
+        <h1 class="text-6xl md:text-8xl font-bold mb-4 tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary animate-fadeIn">Unknown</h1>
+        <p class="text-lg md:text-xl text-text/80 mb-8 animate-fadeIn" style="animation-delay: 0.2s;">Your portal to endless fun.</p>
+        <button onclick="document.getElementById('about-section').scrollIntoView()" class="mt-4 px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-lg hover:bg-secondary transition-transform transform hover:scale-105 animate-fadeIn" style="animation-delay: 0.4s;">
+            Discover More
+        </button>
+    </main>
+
+    <!-- About Sections -->
+    <div id="scroll-container" class="h-screen w-full overflow-y-auto scroll-smooth snap-y snap-mandatory hidden">
+        <section id="about-section" class="h-screen w-full flex flex-col justify-center items-center p-8 snap-start">
+            <h2 class="text-4xl font-bold mb-4 text-center">What is Unknown?</h2>
+            <p class="max-w-2xl text-center text-text/80">
+                Unknown is a curated collection of the best online games, designed for students to relax and have fun. We offer a secure and enjoyable environment with a massive library of games, a built-in chat system, and customizable themes to make it your own.
+            </p>
+        </section>
+
+        <section id="more-section" class="h-screen w-full flex flex-col justify-center items-center p-8 snap-start bg-accent">
+            <h2 class="text-4xl font-bold mb-4 text-center">Ready to Play?</h2>
+            <p class="max-w-2xl text-center text-text/80 mb-8">
+                Before you jump in, please review our terms of service. This helps us maintain a safe and fair community for everyone. Agree to the terms to unlock access to over 200+ games and features.
+            </p>
+            <button id="continue-btn" class="px-8 py-4 bg-primary text-white font-bold rounded-full shadow-lg hover:bg-secondary transition-all transform hover:scale-105">
+                Continue to Website
+            </button>
+        </section>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="tos-modal" class="fixed inset-0 bg-black/80 flex justify-center items-center z-50 hidden animate-fadeIn">
+        <div class="bg-accent rounded-lg shadow-2xl p-8 max-w-lg w-11/12 transform animate-popup">
+            <h2 class="text-2xl font-bold mb-4">Terms of Service</h2>
+            <div class="h-48 overflow-y-auto p-4 bg-background rounded-md text-sm text-text/70 mb-6">
+                <p>Welcome to Unknown. By accessing this website, you agree to the following terms:</p>
+                <ol class="list-decimal list-inside mt-2 space-y-2">
+                    <li>You are responsible for your own actions and any consequences that may arise from using this website, including getting in trouble at school or elsewhere. The creators of "Unknown" are not liable for any such consequences.</li>
+                    <li>You agree to use the chat features responsibly and respectfully. Harassment, spam, or any form of abuse is strictly prohibited.</li>
+                    <li>This service is provided "as is" without any warranties. We do not guarantee uninterrupted access.</li>
+                    <li>By checking "Remember this device", you consent to us storing a cookie on your device to remember your agreement and login status. This is for your convenience and avoids repeated agreements.</li>
+                </ol>
+            </div>
+            <div class="flex items-center mb-6">
+                <input id="remember-device-checkbox" type="checkbox" class="h-5 w-5 rounded bg-background border-primary text-primary focus:ring-primary">
+                <label for="remember-device-checkbox" class="ml-2 text-text/90">Remember this device</label>
+            </div>
+            <div class="flex justify-end space-x-4">
+                <button id="accept-tos-btn" class="px-6 py-2 bg-primary hover:bg-secondary text-white font-semibold rounded-lg transition-colors">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game & Chat Section -->
+    <div id="app-section" class="hidden h-screen w-full flex flex-col">
+        <!-- Header -->
+        <header class="bg-accent/50 backdrop-blur-sm flex items-center justify-between p-4 shadow-lg z-20">
+            <h1 class="text-2xl font-bold text-primary">Unknown</h1>
+            <div class="flex items-center space-x-4">
+                 <div id="user-info" class="text-sm hidden items-center space-x-2">
+                    <span id="username-display" class="font-semibold"></span>
+                    <span class="text-text/50">|</span>
+                    <span id="user-number-display" class="font-mono text-primary"></span>
+                 </div>
+                <button id="theme-menu-btn" class="p-2 rounded-md hover:bg-primary/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div id="main-content" class="flex-1 flex overflow-hidden">
+            <!-- Game Grid -->
+            <div id="games-grid-container" class="flex-1 p-6 overflow-y-auto scrollbar-hide">
+                 <div class="mb-6">
+                    <input id="game-search" type="text" placeholder="Search for a game..." class="w-full p-3 bg-accent rounded-lg border-2 border-transparent focus:border-primary focus:outline-none">
+                </div>
+                <div id="games-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
+                    <!-- Game cards will be injected here by JS -->
+                </div>
+            </div>
+            <!-- Chat Panel -->
+            <div id="chat-panel" class="w-full md:w-1/3 xl:w-1/4 bg-accent/80 border-l-2 border-primary/20 flex flex-col h-full hidden">
+                <!-- Chat Login/Signup -->
+                <div id="chat-auth" class="flex flex-col p-6 items-center justify-center h-full">
+                     <h3 class="text-xl font-bold mb-4 text-center">Chat Room</h3>
+                    <div id="auth-form-container" class="w-full max-w-sm">
+                        <form id="login-form" class="space-y-4">
+                            <input id="login-username" type="text" placeholder="Username" required class="w-full p-2 bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                            <input id="login-password" type="password" placeholder="Password" required class="w-full p-2 bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button type="submit" class="w-full py-2 bg-primary text-white font-bold rounded-md hover:bg-secondary transition">Login</button>
+                        </form>
+                         <p class="text-center text-sm my-4 text-text/50">OR</p>
+                        <form id="signup-form" class="space-y-4">
+                            <input id="signup-username" type="text" placeholder="Choose Username" required class="w-full p-2 bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                            <input id="signup-password" type="password" placeholder="Choose Password" required class="w-full p-2 bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button type="submit" class="w-full py-2 bg-secondary text-white font-bold rounded-md hover:bg-primary transition">Sign Up</button>
+                        </form>
+                    </div>
+                    <p id="auth-error" class="text-red-500 mt-4 text-sm"></p>
+                </div>
+                
+                <!-- Main Chat Interface -->
+                <div id="chat-main" class="hidden flex-1 flex flex-col">
+                    <!-- Chat Header -->
+                    <div class="p-4 border-b border-primary/20 flex items-center justify-between">
+                        <h3 id="chat-with-user" class="font-bold">Select a chat</h3>
+                         <div id="call-buttons" class="hidden space-x-2">
+                             <button id="voice-call-btn" class="p-2 rounded-full hover:bg-primary/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+                             </button>
+                             <button id="video-call-btn" class="p-2 rounded-full hover:bg-primary/20">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 001.553.832l3-2a1 1 0 000-1.664l-3-2z" /></svg>
+                            </button>
+                         </div>
+                    </div>
+                    <!-- Messages -->
+                    <div id="messages-container" class="flex-1 p-4 overflow-y-auto space-y-4">
+                       <!-- Messages here -->
+                    </div>
+                    <!-- Message Input -->
+                    <div class="p-4 border-t border-primary/20">
+                        <form id="message-form" class="flex items-center space-x-2">
+                            <input id="message-input" type="text" placeholder="Type a message..." autocomplete="off" class="flex-1 p-2 bg-background rounded-full focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button type="submit" class="p-3 bg-primary rounded-full text-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform rotate-90" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" /></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                 <!-- Contact List -->
+                <div id="contact-list" class="hidden flex-1 flex flex-col">
+                    <div class="p-4 border-b border-primary/20">
+                        <input id="user-search" type="text" placeholder="Search user or enter number..." class="w-full p-2 bg-background rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                    </div>
+                    <div id="user-list" class="flex-1 overflow-y-auto">
+                       <!-- user list here -->
+                    </div>
+                    <div class="p-2 border-t border-primary/20 flex justify-center">
+                        <button id="logout-btn" class="w-full text-center py-2 text-sm text-red-400 hover:bg-red-500/10 rounded-md">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Theme Menu -->
+    <div id="theme-menu" class="fixed top-0 right-0 h-full w-72 bg-accent/90 backdrop-blur-md shadow-2xl z-50 transform translate-x-full transition-transform duration-300">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Settings</h3>
+                <button id="close-theme-menu-btn" class="p-2 rounded-md hover:bg-primary/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <!-- Theme Options -->
+            <div class="mb-6">
+                <h4 class="font-semibold mb-2">Themes</h4>
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="theme-btn p-2 rounded-md border-2 border-transparent text-left" data-theme="theme-blue-violet">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-5 h-5 rounded-full bg-[#3b82f6]"></div>
+                            <div class="w-5 h-5 rounded-full bg-[#6d28d9]"></div>
+                            <span>Default</span>
+                        </div>
+                    </button>
+                    <button class="theme-btn p-2 rounded-md border-2 border-transparent text-left" data-theme="theme-red-blue">
+                         <div class="flex items-center space-x-2">
+                            <div class="w-5 h-5 rounded-full bg-[#ef4444]"></div>
+                            <div class="w-5 h-5 rounded-full bg-[#3b82f6]"></div>
+                            <span>Crimson Sky</span>
+                        </div>
+                    </button>
+                     <button class="theme-btn p-2 rounded-md border-2 border-transparent text-left" data-theme="theme-orange-green">
+                         <div class="flex items-center space-x-2">
+                            <div class="w-5 h-5 rounded-full bg-[#f97316]"></div>
+                            <div class="w-5 h-5 rounded-full bg-[#22c55e]"></div>
+                            <span>Jungle</span>
+                        </div>
+                    </button>
+                     <button class="theme-btn p-2 rounded-md border-2 border-transparent text-left" data-theme="theme-cyan-white">
+                         <div class="flex items-center space-x-2">
+                            <div class="w-5 h-5 rounded-full bg-[#06b6d4]"></div>
+                            <div class="w-5 h-5 rounded-full bg-[#d1d5db]"></div>
+                            <span>Light Mode</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+             <!-- Font Options -->
+            <div>
+                <h4 class="font-semibold mb-2">Fonts</h4>
+                <div class="flex flex-col space-y-2">
+                    <button class="font-btn p-2 rounded-md border-2 border-transparent text-left" data-font="font-sans">Default (Inter)</button>
+                    <button class="font-btn p-2 rounded-md border-2 border-transparent text-left font-mono" data-font="font-mono">Monospace (Roboto Mono)</button>
+                    <button class="font-btn p-2 rounded-md border-2 border-transparent text-left font-pixel text-xs" data-font="font-pixel">Pixel</button>
+                    <button class="font-btn p-2 rounded-md border-2 border-transparent text-left font-poppins" data-font="font-poppins">Poppins</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications & Call Popups -->
+    <div id="notification-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+    <div id="call-popup" class="fixed inset-0 bg-black/80 flex justify-center items-center z-50 hidden animate-fadeIn">
+        <div id="incoming-call" class="bg-accent rounded-lg shadow-2xl p-8 max-w-sm w-11/12 text-center transform animate-popup hidden">
+            <h3 class="text-xl font-bold mb-2">Incoming Call</h3>
+            <p class="text-lg text-text/80 mb-6" id="caller-name"></p>
+            <div class="flex justify-center space-x-4">
+                <button id="accept-call-btn" class="px-6 py-3 bg-green-500 text-white font-bold rounded-full animate-ring">Accept</button>
+                <button id="decline-call-btn" class="px-6 py-3 bg-red-500 text-white font-bold rounded-full">Decline</button>
+            </div>
+        </div>
+        <div id="call-in-progress" class="bg-accent rounded-lg shadow-2xl p-8 max-w-sm w-11/12 text-center transform animate-popup hidden">
+             <h3 class="text-xl font-bold mb-2" id="call-status">Calling...</h3>
+             <p class="text-lg text-text/80 mb-6" id="callee-name"></p>
+             <p class="text-sm text-text/60 mb-6">(This is a UI demonstration. Full WebRTC connection is not implemented.)</p>
+             <video id="local-video" autoplay playsinline muted class="w-full h-auto bg-black rounded-md mb-4 hidden"></video>
+             <button id="end-call-btn" class="px-6 py-3 bg-red-500 text-white font-bold rounded-full">End Call</button>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+    <script type="module">
+        // Firebase Imports (ensure you have your config)
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword, 
+            onAuthStateChanged,
+            signOut,
+            signInAnonymously,
+            signInWithCustomToken
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            getDoc,
+            collection,
+            query,
+            where,
+            getDocs,
+            addDoc,
+            onSnapshot,
+            serverTimestamp,
+            updateDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- App State ---
+        let db, auth;
+        let currentUser = null;
+        let currentUserProfile = null;
+        let activeChatId = null;
+        let activeChatPartnerId = null;
+        let unsubscribeMessages = null;
+        
+        // --- DOM Elements ---
+        const welcomeSection = document.getElementById('welcome-section');
+        const scrollContainer = document.getElementById('scroll-container');
+        const continueBtn = document.getElementById('continue-btn');
+        const tosModal = document.getElementById('tos-modal');
+        const acceptTosBtn = document.getElementById('accept-tos-btn');
+        const rememberDeviceCheckbox = document.getElementById('remember-device-checkbox');
+        const appSection = document.getElementById('app-section');
+        const gamesGrid = document.getElementById('games-grid');
+        const chatPanel = document.getElementById('chat-panel');
+        const chatAuth = document.getElementById('chat-auth');
+        const chatMain = document.getElementById('chat-main');
+        const contactList = document.getElementById('contact-list');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const authError = document.getElementById('auth-error');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userInfo = document.getElementById('user-info');
+        const usernameDisplay = document.getElementById('username-display');
+        const userNumberDisplay = document.getElementById('user-number-display');
+        const messageForm = document.getElementById('message-form');
+        const messageInput = document.getElementById('message-input');
+        const messagesContainer = document.getElementById('messages-container');
+        const userSearch = document.getElementById('user-search');
+        const userList = document.getElementById('user-list');
+        const chatWithUser = document.getElementById('chat-with-user');
+        const callButtons = document.getElementById('call-buttons');
+
+        // --- Config ---
+        const DUMMY_GAME_COUNT = 204;
+        const GAME_NAMES = ["Astro Rush", "Pixel Adventure", "Drive Mad", "1v1.lol", "Synth Rider", "Galaxy Blitz", "Cyber Punks", "Maze Runner", "Block Tower"];
+        
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeAppAndCheckTOS();
+            setupEventListeners();
+            generateGamePlaceholders();
+            loadThemeAndFont();
+        });
+
+        async function initializeAppAndCheckTOS() {
+            try {
+                // IMPORTANT: In a real environment, __firebase_config is provided.
+                const firebaseConfig = typeof __firebase_config !== 'undefined' 
+                    ? JSON.parse(__firebase_config) 
+                    : { apiKey: "YOUR_API_KEY", authDomain: "YOUR_AUTH_DOMAIN", projectId: "YOUR_PROJECT_ID", ... }; // Fallback for local dev
+
+                if (!firebaseConfig.apiKey?.includes("YOUR")) {
+                     const app = initializeApp(firebaseConfig);
+                     db = getFirestore(app);
+                     auth = getAuth(app);
+                     setupAuthListener();
+                } else {
+                    console.warn("Firebase config not found. Chat features will be disabled.");
+                }
+
+            } catch (error) {
+                 console.error("Firebase initialization failed:", error);
+            }
+
+            // Check if device approval is stored
+            if (localStorage.getItem('deviceApproved') === 'true') {
+                showApp();
+            } else {
+                welcomeSection.classList.remove('hidden');
+                setTimeout(() => {
+                    welcomeSection.style.opacity = '0';
+                    setTimeout(() => {
+                        welcomeSection.classList.add('hidden');
+                        scrollContainer.classList.remove('hidden');
+                    }, 1000);
+                }, 2000);
+            }
+        }
+        
+        function setupAuthListener() {
+             onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    currentUser = user;
+                    const userProfileDoc = await getDoc(doc(db, `/artifacts/${appId}/public/data/users`, user.uid));
+                    if (userProfileDoc.exists()) {
+                        currentUserProfile = { id: user.uid, ...userProfileDoc.data() };
+                        showChatUI();
+                        listenForCalls(user.uid);
+                    } else {
+                        // This case can happen if user doc creation failed or was deleted.
+                        // For simplicity, we log out. A better app might try to recreate it.
+                        signOut(auth);
+                    }
+                } else {
+                    currentUser = null;
+                    currentUserProfile = null;
+                    showAuthUI();
+                }
+            });
+
+            // Auto-sign in
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                signInWithCustomToken(auth, __initial_auth_token).catch(err => {
+                    console.error("Custom token sign-in failed, trying anonymous:", err);
+                    signInAnonymously(auth);
+                });
+            } else {
+                signInAnonymously(auth).catch(err => console.error("Anonymous sign-in failed:", err));
+            }
+        }
+
+        function showApp() {
+            welcomeSection.classList.add('hidden');
+            scrollContainer.classList.add('hidden');
+            tosModal.classList.add('hidden');
+            appSection.classList.remove('hidden');
+            appSection.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // --- Event Listeners ---
+        function setupEventListeners() {
+            continueBtn.addEventListener('click', () => tosModal.classList.remove('hidden'));
+            acceptTosBtn.addEventListener('click', () => {
+                if (rememberDeviceCheckbox.checked) {
+                    localStorage.setItem('deviceApproved', 'true');
+                }
+                showApp();
+            });
+
+            // Theme & Font Menu
+            const themeMenuBtn = document.getElementById('theme-menu-btn');
+            const closeThemeMenuBtn = document.getElementById('close-theme-menu-btn');
+            const themeMenu = document.getElementById('theme-menu');
+
+            themeMenuBtn.addEventListener('click', () => themeMenu.classList.remove('translate-x-full'));
+            closeThemeMenuBtn.addEventListener('click', () => themeMenu.classList.add('translate-x-full'));
+            
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const theme = e.currentTarget.dataset.theme;
+                    document.body.className = document.body.className.replace(/theme-\S+/g, '');
+                    document.body.classList.add(theme);
+                    localStorage.setItem('websiteTheme', theme);
+                });
+            });
+            
+            document.querySelectorAll('.font-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const font = e.currentTarget.dataset.font;
+                     document.body.className = document.body.className.replace(/font-\S+/g, '');
+                    document.body.classList.add(font);
+                    localStorage.setItem('websiteFont', font);
+                });
+            });
+
+            // Game Search
+            document.getElementById('game-search').addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                document.querySelectorAll('.game-card').forEach(card => {
+                    const gameName = card.querySelector('h3').textContent.toLowerCase();
+                    if (gameName.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Auth Forms
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLogin);
+                signupForm.addEventListener('submit', handleSignup);
+                logoutBtn.addEventListener('click', () => signOut(auth));
+            }
+            
+            // Chat
+            if(messageForm) {
+                messageForm.addEventListener('submit', handleSendMessage);
+                userSearch.addEventListener('input', handleUserSearch);
+            }
+            
+            // Calls
+            document.getElementById('voice-call-btn').addEventListener('click', () => startCall(false));
+            document.getElementById('video-call-btn').addEventListener('click', () => startCall(true));
+            document.getElementById('accept-call-btn').addEventListener('click', acceptCall);
+            document.getElementById('decline-call-btn').addEventListener('click', declineCall);
+            document.getElementById('end-call-btn').addEventListener('click', endCall);
+
+        }
+
+        function loadThemeAndFont() {
+            const savedTheme = localStorage.getItem('websiteTheme');
+            if (savedTheme) {
+                document.body.className = document.body.className.replace(/theme-\S+/g, '');
+                document.body.classList.add(savedTheme);
+            }
+            const savedFont = localStorage.getItem('websiteFont');
+            if (savedFont) {
+                 document.body.className = document.body.className.replace(/font-\S+/g, '');
+                 document.body.classList.add(savedFont);
+            }
+        }
+
+        // --- Game Grid Logic ---
+        function generateGamePlaceholders() {
+            for (let i = 0; i < DUMMY_GAME_COUNT; i++) {
+                const gameName = GAME_NAMES[i % GAME_NAMES.length] + (i >= GAME_NAMES.length ? ` ${Math.floor(i / GAME_NAMES.length) + 1}` : '');
+                const card = document.createElement('div');
+                card.className = 'game-card bg-accent rounded-lg shadow-lg aspect-w-1 aspect-h-1 flex flex-col justify-end p-3 text-white cursor-pointer hover:scale-105 hover:border-primary border-2 border-transparent transition-all';
+                card.style.backgroundImage = `linear-gradient(to top, rgba(0,0,0,0.9), transparent), url(https://placehold.co/300x300/${Math.random().toString(16).substr(-6)}/white?text=${gameName.replace(/\s/g, '+')})`;
+                card.style.backgroundSize = 'cover';
+                card.innerHTML = `<h3 class="font-bold text-sm">${gameName}</h3>`;
+                
+                if (gameName === "Other - Chat Room") { // Special card for chat
+                    card.addEventListener('click', () => {
+                        chatPanel.classList.remove('hidden');
+                        chatPanel.classList.add('flex');
+                        document.getElementById('games-grid-container').classList.add('hidden');
+                    });
+                }
+                gamesGrid.appendChild(card);
+            }
+            // Add chat room card
+            const chatCard = document.createElement('div');
+            chatCard.className = 'game-card bg-secondary rounded-lg shadow-lg aspect-w-1 aspect-h-1 flex flex-col justify-center items-center p-3 text-white cursor-pointer hover:scale-105 hover:border-primary border-2 border-transparent transition-all';
+            chatCard.innerHTML = `<h3 class="font-bold text-center">Other - Chat Room</h3><p class="text-xs text-center">Connect with friends</p>`;
+            chatCard.addEventListener('click', () => {
+                chatPanel.classList.remove('hidden');
+                gamesGrid.parentElement.classList.add('md:w-2/3', 'xl:w-3/4');
+            });
+            gamesGrid.insertBefore(chatCard, gamesGrid.firstChild);
+        }
+
+        // --- Chat & Auth Logic ---
+        function showAuthUI() {
+            chatAuth.classList.remove('hidden');
+            chatMain.classList.add('hidden');
+            contactList.classList.add('hidden');
+            userInfo.classList.add('hidden');
+        }
+
+        function showChatUI() {
+            chatAuth.classList.add('hidden');
+            contactList.classList.remove('hidden');
+            contactList.classList.add('flex');
+            chatMain.classList.remove('hidden'); // Show but might be empty
+            chatMain.classList.add('flex');
+            
+            userInfo.classList.remove('hidden');
+            userInfo.classList.add('inline-flex');
+            usernameDisplay.textContent = currentUserProfile.username;
+            userNumberDisplay.textContent = `#${currentUserProfile.userNumber}`;
+
+            handleUserSearch(); // Populate user list initially
+        }
+        
+        async function handleLogin(e) {
+            e.preventDefault();
+            const username = loginForm['login-username'].value;
+            const password = loginForm['login-password'].value;
+            if (!username || !password) {
+                authError.textContent = 'Please fill in all fields.';
+                return;
+            }
+            authError.textContent = '';
+            // Firebase doesn't support username login directly, so we use email as a proxy.
+            const email = `${username.toLowerCase()}@unknown.game`;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (error) {
+                console.error('Login error:', error.message);
+                authError.textContent = "Invalid username or password.";
+            }
+        }
+        
+        async function handleSignup(e) {
+            e.preventDefault();
+            const username = signupForm['signup-username'].value.trim();
+            const password = signupForm['signup-password'].value;
+
+            if (!username || !password) {
+                authError.textContent = 'Please fill in all fields.';
+                return;
+            }
+            if (password.length < 6) {
+                 authError.textContent = 'Password must be at least 6 characters.';
+                return;
+            }
+            if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                authError.textContent = 'Username can only contain letters, numbers, and underscores.';
+                return;
+            }
+            authError.textContent = '';
+            
+            try {
+                // Check if username is already taken
+                const userQuery = query(collection(db, `/artifacts/${appId}/public/data/users`), where("username", "==", username));
+                const querySnapshot = await getDocs(userQuery);
+                if (!querySnapshot.empty) {
+                    authError.textContent = 'Username is already taken.';
+                    return;
+                }
+                
+                // Use username as a proxy for email for Firebase Auth
+                const email = `${username.toLowerCase()}@unknown.game`;
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // Create user profile in Firestore
+                const userNumber = Math.floor(100000 + Math.random() * 900000);
+                await setDoc(doc(db, `/artifacts/${appId}/public/data/users`, user.uid), {
+                    username: username,
+                    userNumber: userNumber,
+                    createdAt: serverTimestamp()
+                });
+
+            } catch (error) {
+                console.error('Signup error:', error);
+                 if (error.code === 'auth/email-already-in-use') {
+                    authError.textContent = 'Username is already taken.';
+                } else {
+                    authError.textContent = 'An error occurred during sign up.';
+                }
+            }
+        }
+
+        async function handleUserSearch() {
+            const searchTerm = userSearch.value.toLowerCase();
+            let usersQuery;
+            
+            if (searchTerm.startsWith('#') || !isNaN(searchTerm)) {
+                 const searchNumber = parseInt(searchTerm.replace('#', ''));
+                 usersQuery = query(collection(db, `/artifacts/${appId}/public/data/users`), where("userNumber", "==", searchNumber));
+            } else if (searchTerm) {
+                usersQuery = query(collection(db, `/artifacts/${appId}/public/data/users`), where("username", ">=", searchTerm), where("username", "<=", searchTerm + '\uf8ff'));
+            } else {
+                 usersQuery = collection(db, `/artifacts/${appId}/public/data/users`);
+            }
+            
+            const snapshot = await getDocs(usersQuery);
+            userList.innerHTML = '';
+            snapshot.forEach(doc => {
+                if (doc.id === currentUser.uid) return; // Don't show self
+                const userData = doc.data();
+                const userEl = document.createElement('div');
+                userEl.className = 'p-3 hover:bg-primary/20 cursor-pointer border-b border-primary/10';
+                userEl.innerHTML = `
+                    <p class="font-semibold">${userData.username}</p>
+                    <p class="text-xs text-text/50">#${userData.userNumber}</p>
+                `;
+                userEl.addEventListener('click', () => startChat(doc.id, userData.username));
+                userList.appendChild(userEl);
+            });
+        }
+        
+        async function startChat(partnerId, partnerUsername) {
+            activeChatPartnerId = partnerId;
+            chatWithUser.textContent = partnerUsername;
+            callButtons.classList.remove('hidden');
+            messagesContainer.innerHTML = ''; // Clear previous messages
+            
+            // Create a consistent chat ID
+            const chatId = currentUser.uid > partnerId ? `${currentUser.uid}_${partnerId}` : `${partnerId}_${currentUser.uid}`;
+            activeChatId = chatId;
+            
+            const chatDocRef = doc(db, `/artifacts/${appId}/public/data/chats`, chatId);
+            const chatDoc = await getDoc(chatDocRef);
+
+            if (!chatDoc.exists()) {
+                await setDoc(chatDocRef, {
+                    participants: [currentUser.uid, partnerId],
+                    createdAt: serverTimestamp()
+                });
+            }
+            
+            // Listen for new messages
+            if (unsubscribeMessages) unsubscribeMessages();
+            const messagesQuery = collection(db, `/artifacts/${appId}/public/data/chats`, chatId, "messages");
+            unsubscribeMessages = onSnapshot(messagesQuery, (snapshot) => {
+                messagesContainer.innerHTML = ''; // Full redraw on update
+                const docs = snapshot.docs.sort((a,b) => a.data().timestamp - b.data().timestamp);
+                docs.forEach(doc => {
+                    renderMessage(doc.data(), doc.id);
+                });
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            });
+        }
+        
+        function renderMessage(data, messageId) {
+            const isMe = data.senderId === currentUser.uid;
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = `flex ${isMe ? 'justify-end' : 'justify-start'}`;
+            
+            const messageEl = document.createElement('div');
+            messageEl.className = `max-w-xs md:max-w-md p-3 rounded-2xl ${isMe ? 'bg-primary rounded-br-lg' : 'bg-accent rounded-bl-lg'}`;
+            messageEl.innerHTML = `<p>${data.text}</p>`;
+            
+            const statusEl = document.createElement('p');
+            statusEl.className = `text-xs mt-1 ${isMe ? 'text-right' : 'text-left'} text-text/50`;
+            let statusText = '';
+            if (isMe) {
+                 statusText = data.read ? 'Read' : (data.delivered ? 'Delivered' : 'Sent');
+            }
+            statusEl.textContent = statusText;
+            
+            messageWrapper.appendChild(messageEl);
+            messageWrapper.appendChild(statusEl);
+            messagesContainer.appendChild(messageWrapper);
+
+            // Update status if I'm the receiver and it's unread
+             if (!isMe && !data.read) {
+                updateDoc(doc(db, `/artifacts/${appId}/public/data/chats`, activeChatId, "messages", messageId), {
+                    read: true
+                });
+            }
+        }
+        
+        async function handleSendMessage(e) {
+            e.preventDefault();
+            const text = messageInput.value.trim();
+            if (!text || !activeChatId) return;
+            
+            messageInput.value = '';
+            await addDoc(collection(db, `/artifacts/${appId}/public/data/chats`, activeChatId, "messages"), {
+                text: text,
+                senderId: currentUser.uid,
+                timestamp: serverTimestamp(),
+                delivered: false, // will be handled by cloud functions or client logic
+                read: false
+            });
+        }
+        
+        // --- Call Simulation & Notification Logic ---
+        const callPopup = document.getElementById('call-popup');
+        const incomingCallUI = document.getElementById('incoming-call');
+        const callInProgressUI = document.getElementById('call-in-progress');
+        let currentCallId = null;
+        const beep = new Tone.Synth().toDestination();
+        const ringtone = new Tone.Loop(time => {
+            beep.triggerAttackRelease("C5", "8n", time);
+        }, "1s").toDestination();
+        
+        function showNotification(from, message) {
+            beep.triggerAttackRelease("A5", "16n");
+            const container = document.getElementById('notification-container');
+            const notif = document.createElement('div');
+            notif.className = 'bg-secondary p-4 rounded-lg shadow-xl animate-slideUp w-64';
+            notif.innerHTML = `
+                <p class="font-bold">${from}</p>
+                <p class="text-sm">${message}</p>
+            `;
+            container.appendChild(notif);
+            setTimeout(() => {
+                notif.style.opacity = '0';
+                setTimeout(() => notif.remove(), 500);
+            }, 5000);
+        }
+
+        async function startCall(isVideo) {
+             if (!activeChatPartnerId) return;
+             try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: isVideo, audio: true });
+                const videoEl = document.getElementById('local-video');
+                if (isVideo) {
+                    videoEl.srcObject = stream;
+                    videoEl.classList.remove('hidden');
+                }
+                
+                const callId = `call_${currentUser.uid}_${Date.now()}`;
+                currentCallId = callId;
+                await setDoc(doc(db, `/artifacts/${appId}/public/data/calls`, callId), {
+                    callerId: currentUser.uid,
+                    callerName: currentUserProfile.username,
+                    calleeId: activeChatPartnerId,
+                    isVideo: isVideo,
+                    status: 'ringing',
+                    createdAt: serverTimestamp()
+                });
+                
+                showCallUI('calling', chatWithUser.textContent);
+
+            } catch (err) {
+                console.error("Mic/Cam access denied:", err);
+                showNotification("System", "Microphone/camera access is required for calls.");
+            }
+        }
+
+        function listenForCalls(userId) {
+            const callsQuery = query(collection(db, `/artifacts/${appId}/public/data/calls`), where("calleeId", "==", userId), where("status", "==", "ringing"));
+            onSnapshot(callsQuery, (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === "added") {
+                        const callData = change.doc.data();
+                        currentCallId = change.doc.id;
+                        document.getElementById('caller-name').textContent = callData.callerName;
+                        callPopup.classList.remove('hidden');
+                        incomingCallUI.classList.remove('hidden');
+                        callInProgressUI.classList.add('hidden');
+                        ringtone.start(0);
+                    }
+                });
+            });
+            
+             const callStatusQuery = query(collection(db, `/artifacts/${appId}/public/data/calls`), where("participants", "array-contains", userId));
+             onSnapshot(callStatusQuery, (snapshot) => {
+                 snapshot.docChanges().forEach((change) => {
+                      if (change.type === "modified" && change.doc.id === currentCallId) {
+                          const status = change.doc.data().status;
+                          if (status === 'declined' || status === 'ended') {
+                              endCall(true); // silent end
+                              showNotification("Call", "Call ended.");
+                          }
+                      }
+                 });
+             });
+        }
+
+        function acceptCall() {
+            ringtone.stop();
+            if(!currentCallId) return;
+            updateDoc(doc(db, `/artifacts/${appId}/public/data/calls`, currentCallId), { status: 'active' });
+            showCallUI('in-progress', document.getElementById('caller-name').textContent);
+        }
+        
+        function declineCall() {
+            ringtone.stop();
+            if(!currentCallId) return;
+            updateDoc(doc(db, `/artifacts/${appId}/public/data/calls`, currentCallId), { status: 'declined' });
+            callPopup.classList.add('hidden');
+            currentCallId = null;
+        }
+        
+        function endCall(silent = false) {
+             if(!currentCallId) return;
+             if (!silent) {
+                updateDoc(doc(db, `/artifacts/${appId}/public/data/calls`, currentCallId), { status: 'ended' });
+             }
+             const videoEl = document.getElementById('local-video');
+             if (videoEl.srcObject) {
+                videoEl.srcObject.getTracks().forEach(track => track.stop());
+                videoEl.srcObject = null;
+             }
+             videoEl.classList.add('hidden');
+             callPopup.classList.add('hidden');
+             currentCallId = null;
+        }
+
+        function showCallUI(state, partnerName) {
+            callPopup.classList.remove('hidden');
+            incomingCallUI.classList.add('hidden');
+            callInProgressUI.classList.remove('hidden');
+            document.getElementById('callee-name').textContent = partnerName;
+            document.getElementById('call-status').textContent = state === 'calling' ? 'Calling...' : 'In Call';
+        }
+
+    </script>
+</body>
+</html>
